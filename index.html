@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Anime Character Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Anime Character Gallery</h1>
+    <nav class="categories" aria-label="Anime categories">
+      <button class="cat active" data-cat="all">All</button>
+      <button class="cat naruto" data-cat="naruto">Naruto</button>
+      <button class="cat onepiece" data-cat="onepiece">One Piece</button>
+      <button class="cat attackontitan" data-cat="attackontitan">Attack on Titan</button>
+      <button class="cat demonslayer" data-cat="demonslayer">Demon Slayer</button>
+      <button class="cat myheroacademia" data-cat="myheroacademia">My Hero Academia</button>
+    </nav>
+  </header>
+
+  <main class="gallery-wrap">
+    <section id="gallery" class="gallery" aria-live="polite"></section>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <button class="lb-close" aria-label="Close (Esc)">✕</button>
+    <button class="lb-prev" aria-label="Previous">‹</button>
+    <div class="lb-stage">
+      <img id="lb-img" alt="" draggable="false"/>
+      <div id="lb-caption" class="lb-caption"></div>
+    </div>
+    <button class="lb-next" aria-label="Next">›</button>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

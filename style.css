@@ -1,0 +1,56 @@
+:root{
+  --bg:#0b0f1a;
+  --card: rgba(255,255,255,0.04);
+  --muted:#9aa4b2;
+  --glow1: #ff9a00;   /* naruto */
+  --glow2: #00c6ff;   /* onepiece */
+  --glow3: #7b61ff;   /* aot */
+  --glow4: #ff416c;   /* demonslayer */
+  --glow5: #38ef7d;   /* myhero */
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#071026 0%,var(--bg) 100%);color:#fff}
+.site-header{padding:18px 20px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.site-header h1{margin:0;font-size:1.6rem;letter-spacing:0.6px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cat{padding:8px 14px;border-radius:999px;border:0;background:var(--card);color:var(--muted);cursor:pointer;transition:transform .15s, box-shadow .15s}
+.cat:hover{transform:translateY(-3px)}
+.cat.active{color:#021025;background:linear-gradient(90deg,var(--glow2),#0367fc);box-shadow:0 8px 30px rgba(3,103,252,0.12);}
+
+/* per-anime subtle accents */
+.cat.naruto.active{background:linear-gradient(90deg,var(--glow1),#ff3d00); box-shadow:0 8px 30px rgba(255,154,0,0.12)}
+.cat.onepiece.active{background:linear-gradient(90deg,var(--glow2),#0367fc)}
+.cat.attackontitan.active{background:linear-gradient(90deg,var(--glow3),#b07bff)}
+.cat.demonslayer.active{background:linear-gradient(90deg,var(--glow4),#ffb199)}
+.cat.myheroacademia.active{background:linear-gradient(90deg,var(--glow5),#2bd98a)}
+
+.gallery-wrap{max-width:1200px;margin:18px auto;padding:0 16px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:1100px){.gallery{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.gallery{grid-template-columns:repeat(1,1fr)}}
+
+.item{position:relative;border-radius:12px;overflow:hidden;background:var(--card);cursor:pointer;transition:transform .22s, box-shadow .22s}
+.item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.item:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(2,6,23,0.6)}
+.item:hover img{transform:scale(1.07)}
+
+/* overlay */
+.caption{position:absolute;left:0;right:0;bottom:0;padding:10px;background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.65) 80%);font-weight:600;font-size:0.95rem}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:18px;background:rgba(1,6,12,0.8);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .18s}
+.lightbox[aria-hidden="false"]{opacity:1;pointer-events:auto}
+.lb-stage{max-width:86vw;max-height:86vh;display:flex;flex-direction:column;align-items:center;gap:8px}
+#lb-img{max-width:100%;max-height:74vh;border-radius:12px;box-shadow:0 30px 80px rgba(2,6,23,0.6);transition:opacity .22s}
+.lb-caption{color:#dbeafe;background:linear-gradient(90deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2));padding:10px;border-radius:8px;margin-top:8px;font-weight:600}
+
+/* controls */
+.lb-close,.lb-prev,.lb-next{position:fixed;border:0;background:transparent;color:#fff;font-size:26px;cursor:pointer;padding:12px;border-radius:999px}
+.lb-close{right:20px;top:18px;background:linear-gradient(90deg,#00000044,#00000022)}
+.lb-prev{left:18px;top:50%;transform:translateY(-50%);background:linear-gradient(90deg,#00000044,#00000022)}
+.lb-next{right:18px;top:50%;transform:translateY(-50%);background:linear-gradient(90deg,#00000044,#00000022)}
+
+/* small accessibility/touch targets */
+.lb-close:focus,.lb-prev:focus,.lb-next:focus{outline:2px solid rgba(255,255,255,0.12)}
